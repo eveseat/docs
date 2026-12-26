@@ -46,10 +46,9 @@ After an update, new alerts are not added to your existing groups. Add the ones 
 
 ### Affiliations
 
-The corporations and characters the group is about. An alert is sent if it concerns one of them.
+The corporations and characters the group is about. An alert is sent if it concerns one of them. For killmails, that means the victim or any attacker.
 
-!!! warning
-    A group without affiliations only sends the squad and user account alerts, which ignore affiliations. For everything else, add at least one corporation or character.
+A group without affiliations sends its alerts for every corporation and character SeAT knows about. Squad and user account alerts always ignore affiliations.
 
 ### Mentions
 
