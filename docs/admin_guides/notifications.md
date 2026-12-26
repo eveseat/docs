@@ -63,7 +63,7 @@ People to ping with every alert this group sends. This is only available for Dis
 
 * **In-game notifications and killmails** are only sent if they are less than an hour old. This way, adding a character doesn't flood your channels with old news. Killmails are sent with a delay of about five minutes.
 * **Contracts** are sent when a contract appears and each time it changes. The alert is called `Contract Created`, but covers both.
-* **Inactive members** are reported once their last logoff is about a month ago. This alert is called `War Inactive Member`.
+* **Inactive members** are reported once their last logoff is about a month ago. The alert is called `Inactive Corporation Member` and gives the member's name, last logoff and ship. Without duplicate suppression it is sent again on every member list update, so turn on [that setting](#duplicate-alerts) for groups with this alert.
 
 ### Tokens and accounts
 
