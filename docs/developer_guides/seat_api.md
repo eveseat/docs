@@ -77,10 +77,7 @@ Next to `data`, the response tells you where you are:
 }
 ```
 
-To read a whole list, raise `page` until you reach `meta.last_page`.
-
-!!! warning
-    On some lists, the addresses under `links` leave out your `$filter`. If you use one, send it again with every page.
+To read a whole list, follow `links.next` until it is `null`. The links keep your `$filter`.
 
 ## Filtering
 
