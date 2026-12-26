@@ -45,7 +45,7 @@ In upper example, we have two formatters:
 Formatter must extend a different abstract class depending on what kind of platform it supports:
 
 - Discord: `Seat\Notifications\Notifications\AbstractDiscordNotification`
-- Slack: `Seat\Notifications\Notifications\AbstractSlackDiscordNotification`
+- Slack: `Seat\Notifications\Notifications\AbstractSlackNotification`
 - Mail: `Seat\Notifications\Notifications\AbstractMailNotification`
 
 Every formatter is composed of the following method:
@@ -116,6 +116,35 @@ All users related notifications are handled by [\Seat\Notifications\Observers\Us
 It is waiting for a user to be registered and dispatch the related message to the requested platform - if asked for.
 
 You'll find all standard notifications handler related to character into the following namespace: [\Seat\Notifications\Notifications\Seat](https://github.com/eveseat/notifications/tree/master/src/Notifications/Seat)
+
+## Suppressing Duplicates
+
+Groups have an option to [suppress duplicate alerts](../admin_guides/notifications.md#duplicate-alerts). To support it in your plugin, use the `Seat\Notifications\Traits\NotificationDispatchTool` trait and tell `dispatchNotifications()` what makes an event unique:
+
+```php linenums="1"
+$this->dispatchNotifications('my_alert', $groups, function ($handler) use ($timer) {
+    return new $handler($timer);
+}, [
+    $timer->id,
+    $timer->status,
+]);
+```
+
+The fourth argument is the suppression key. If a group has the option enabled, an alert with the same type and key is sent once to each of its integrations. Without a key, your alert is never suppressed.
+
+There is no time limit on this, so the key must contain something which changes when you want a new alert, like the status above.
+
+If copies of the same event don't share an ID, but happen around the same time, pass time windows as fifth argument. An alert is suppressed if any of its windows has been used before:
+
+```php linenums="1"
+$window = intdiv($event->timestamp->getTimestamp(), 300);
+
+$this->dispatchNotifications('my_alert', $groups, $callback, [$event->text], [$window, $window + 1]);
+```
+
+With 300 seconds, copies up to 5 minutes apart are suppressed, and events 10 minutes or more apart are not. Using two windows also catches copies on both sides of a boundary.
+
+Notifications must extend one of the platform specific classes listed in [Formatters](#formatters). If sending fails for good, the key is released and the next copy goes through.
 
 ## Porting Plugins from Seat 4 to 5
 All notifications continue to work without any changes, even though there have been major refactors. However, to profit of the new mentions system behind discord pings, you need to change a few things to update to the new notification structure:
