@@ -44,6 +44,7 @@ nav:
       - Docker Admin: admin_guides/docker_admin.md
       - Authorizations: admin_guides/authorizations.md
       - Buckets: admin_guides/buckets.md
+      - Notifications: admin_guides/notifications.md
       - Squads: admin_guides/squads.md
       - Understanding Tracking: admin_guides/understanding_tracking.md
       - Scaled Deployments: admin_guides/scaled_deployments.md
