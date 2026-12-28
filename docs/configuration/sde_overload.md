@@ -4,10 +4,10 @@ SeAT sources information about the SDE from a json file hosted [here]. It may ha
 
 ### Overriding the resources json
 
-Check the version of SDE dumps available on [www.fuzzwork.co.uk]. At the time of this writing, `frostline-1.0-116241` was the latest. Once you have the version string ready, open the `.env` configuration file and add a key as follows:
+Check the version of SDE dumps available on [www.fuzzwork.co.uk]. At the time of this writing, `3857798_20261217_124503` was the latest. Use the full name, including the date and time. Once you have the version string ready, open the `.env` configuration file and add a key as follows:
 
 ```text
-SDE_VERSION=frostline-1.0-116241
+SDE_VERSION=3857798_20261217_124503
 ```
 
 When running the SDE updater, specify the `--local` parameter to source the version string from the configuration file:
