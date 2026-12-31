@@ -40,10 +40,24 @@ To be part of a hidden squad, the user needs to be added to it by an admin.
 
 This mean, only admin user can invite another user to a hidden squad.
 
+### Hidden Auto
+
+Hidden auto squads work like automatic squads, but only admins and moderators of the squad can see them.
+Use them to hand out roles without filling the squad page of your users.
+
+They can find them on the squad page with the `Hidden Auto` filter, which is off by default and only shows up once such a squad exists.
+Joining or leaving one does not send a notification.
+
+!!! warning
+    A squad without filters accepts everyone, so everyone gets its roles.
+
+!!! info
+    Hidden auto squads need `eveseat/web` 5.0.37 or later.
+
 ## Squads Filters
 
 Filters have different behaviors depending on the Squad Type.
-In case the Squad is of auto type, filters will be applied continuously to invite and kick members from the Squad - based on user changes.
+In case the Squad is of auto or hidden auto type, filters will be applied continuously to invite and kick members from the Squad - based on user changes.
 
 Otherwise, filters are used to automatically kick members from a Squad and determine the availability of the "Apply" button on Squad Card.
 
@@ -162,7 +176,7 @@ Squad applications can be managed from this area.
 When you create a new Squad, you have to fill a small form which will define it. Mandatory elements are :
 
 * The name of created squad which have to be unique
-* Squad Type (between Auto, Hidden and Manual - see [Squads Types](#squads-types))
+* Squad Type (between Auto, Manual, Hidden and Hidden Auto - see [Squads Types](#squads-types))
 * A description, which will be displayed on both Squad Card and Squad Tile
 
 You also can upload a shiny logo which will be used instead the generated icon and provide filters for squad eligibility.
@@ -171,7 +185,7 @@ You also can upload a shiny logo which will be used instead the generated icon a
 
 !!! caution
     As soon as you save your Squad, filters are applied.
-    In case the Squad is of auto type, eligible members will be added to it.
+    In case the Squad is of auto or hidden auto type, eligible members will be added to it.
     For any other Squad Types, non-eligible members will be kicked from the Squad
 
 !!! hint
