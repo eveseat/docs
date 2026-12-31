@@ -39,6 +39,29 @@ As an example, you may want to limit the asset permission from character scope t
 * **Entity**  
 An entity is something on which the permission will be applied. It can be a Character, a Corporation or anything else.
 
+## Access without a role
+
+Some users can see things without a SeAT role:
+
+* Everyone can see their own characters, and characters shared with them through a share link.
+* CEOs and directors can see the characters and the pages of their corporation.
+* Members with other in-game roles, such as Accountant, can see the matching pages of their corporation.
+
+To require a SeAT role from CEOs and directors, set one or both of these in your `.env` file and
+[apply the change](docker_admin.md#configuration-changes):
+
+* `CEO_DIRECTOR_CHARACTER_ACCESS=false`: they no longer see the characters of their members. The pages of their corporation
+  don't change.
+* `CEO_DIRECTOR_CORPORATION_ACCESS=false`: they no longer see the pages of their corporation, and their in-game roles don't
+  count either. Other members keep the access from their in-game roles, unless you turn that off too.
+
+To stop in-game roles, such as Accountant, from opening corporation pages, set `INGAME_ROLE_CORPORATION_ACCESS=false`. CEOs
+and directors keep their access unless you turn that off too. Directors count once SeAT has loaded the roles of their
+corporation, which needs the `esi-corporations.read_corporation_membership.v1` scope.
+
+!!! info
+    These settings need `eveseat/web` 5.0.37 or later. Leaving a value empty turns the access off.
+
 ## Interface
 
 To manage roles, you must go into Settings from SeAT sidebar, then choose Access Management.
